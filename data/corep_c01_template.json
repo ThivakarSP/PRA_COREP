@@ -1,0 +1,326 @@
+{
+    "template_id": "C_01.00",
+    "template_name": "Own Funds",
+    "template_code": "CA1",
+    "description": "Reporting on own funds and own funds requirements",
+    "column_definitions": {
+        "010": {
+            "code": "010",
+            "name": "Amount",
+            "data_type": "monetary",
+            "unit": "GBP"
+        }
+    },
+    "row_definitions": {
+        "010": {
+            "code": "010",
+            "name": "OWN FUNDS",
+            "level": 0,
+            "crr_reference": "Article 4(1)(118), Article 72",
+            "formula": "020 + 530",
+            "is_total": true,
+            "children": [
+                "020",
+                "530"
+            ]
+        },
+        "020": {
+            "code": "020",
+            "name": "TIER 1 CAPITAL",
+            "level": 1,
+            "crr_reference": "Article 25",
+            "formula": "030 + 300",
+            "is_total": true,
+            "children": [
+                "030",
+                "300"
+            ],
+            "parent": "010"
+        },
+        "030": {
+            "code": "030",
+            "name": "COMMON EQUITY TIER 1 CAPITAL",
+            "level": 2,
+            "crr_reference": "Article 50",
+            "formula": "040 + 060 + 130 + 140 + 180",
+            "is_total": true,
+            "children": [
+                "040",
+                "060",
+                "130",
+                "140",
+                "180"
+            ],
+            "parent": "020"
+        },
+        "040": {
+            "code": "040",
+            "name": "Capital instruments eligible as CET1 Capital",
+            "level": 3,
+            "crr_reference": "Article 26(1)(a)(b), 27-30",
+            "formula": "050",
+            "children": [
+                "050"
+            ],
+            "parent": "030"
+        },
+        "050": {
+            "code": "050",
+            "name": "Paid up capital instruments",
+            "level": 4,
+            "crr_reference": "Article 26(1)(a)",
+            "is_input": true,
+            "input_type": "share_capital",
+            "parent": "040"
+        },
+        "060": {
+            "code": "060",
+            "name": "Share premium",
+            "level": 3,
+            "crr_reference": "Article 26(1)(b)",
+            "is_input": true,
+            "input_type": "share_premium",
+            "parent": "030"
+        },
+        "130": {
+            "code": "130",
+            "name": "Retained earnings",
+            "level": 3,
+            "crr_reference": "Article 26(1)(c)",
+            "is_input": true,
+            "input_type": "retained_earnings",
+            "parent": "030"
+        },
+        "140": {
+            "code": "140",
+            "name": "Accumulated other comprehensive income",
+            "level": 3,
+            "crr_reference": "Article 26(1)(d)",
+            "is_input": true,
+            "input_type": "accumulated_oci",
+            "parent": "030"
+        },
+        "180": {
+            "code": "180",
+            "name": "(-) TOTAL DEDUCTIONS FROM CET1",
+            "level": 3,
+            "crr_reference": "Article 36",
+            "formula": "-(200 + 210 + 220 + 230 + 240 + 250 + 260 + 270)",
+            "is_total": true,
+            "is_negative": true,
+            "children": [
+                "200",
+                "210",
+                "220",
+                "230",
+                "240",
+                "250",
+                "260",
+                "270"
+            ],
+            "parent": "030"
+        },
+        "200": {
+            "code": "200",
+            "name": "(-) Intangible assets",
+            "level": 4,
+            "crr_reference": "Article 36(1)(b), 37",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "intangible_assets",
+            "includes": [
+                "goodwill",
+                "other_intangibles"
+            ],
+            "parent": "180"
+        },
+        "210": {
+            "code": "210",
+            "name": "(-) Deferred tax assets relying on future profitability",
+            "level": 4,
+            "crr_reference": "Article 36(1)(c)",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "deferred_tax_assets",
+            "parent": "180"
+        },
+        "220": {
+            "code": "220",
+            "name": "(-) Negative amounts from expected loss calculation",
+            "level": 4,
+            "crr_reference": "Article 36(1)(d)",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "irb_shortfall",
+            "parent": "180"
+        },
+        "230": {
+            "code": "230",
+            "name": "(-) Defined benefit pension fund assets",
+            "level": 4,
+            "crr_reference": "Article 36(1)(e)",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "pension_assets",
+            "parent": "180"
+        },
+        "240": {
+            "code": "240",
+            "name": "(-) Direct, indirect and synthetic holdings of own CET1",
+            "level": 4,
+            "crr_reference": "Article 36(1)(f)",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "own_cet1_holdings",
+            "parent": "180"
+        },
+        "250": {
+            "code": "250",
+            "name": "(-) Reciprocal cross holdings in CET1",
+            "level": 4,
+            "crr_reference": "Article 36(1)(g)",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "reciprocal_holdings",
+            "parent": "180"
+        },
+        "260": {
+            "code": "260",
+            "name": "(-) CET1 holdings in financial sector entities without significant investment",
+            "level": 4,
+            "crr_reference": "Article 36(1)(h)",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "fse_holdings_non_significant",
+            "parent": "180"
+        },
+        "270": {
+            "code": "270",
+            "name": "(-) CET1 holdings in financial sector entities with significant investment",
+            "level": 4,
+            "crr_reference": "Article 36(1)(i)",
+            "is_input": true,
+            "is_negative": true,
+            "input_type": "fse_holdings_significant",
+            "parent": "180"
+        },
+        "300": {
+            "code": "300",
+            "name": "ADDITIONAL TIER 1 CAPITAL",
+            "level": 2,
+            "crr_reference": "Article 61",
+            "formula": "310 + 320 + 340",
+            "is_total": true,
+            "children": [
+                "310",
+                "320",
+                "340"
+            ],
+            "parent": "020"
+        },
+        "310": {
+            "code": "310",
+            "name": "Capital instruments eligible as AT1 Capital",
+            "level": 3,
+            "crr_reference": "Article 51, 52",
+            "is_input": true,
+            "input_type": "at1_instruments",
+            "parent": "300"
+        },
+        "320": {
+            "code": "320",
+            "name": "Share premium related to AT1 instruments",
+            "level": 3,
+            "crr_reference": "Article 51(b)",
+            "is_input": true,
+            "input_type": "at1_share_premium",
+            "parent": "300"
+        },
+        "340": {
+            "code": "340",
+            "name": "(-) TOTAL DEDUCTIONS FROM AT1",
+            "level": 3,
+            "crr_reference": "Article 56",
+            "is_total": true,
+            "is_negative": true,
+            "is_input": true,
+            "input_type": "at1_deductions",
+            "parent": "300"
+        },
+        "530": {
+            "code": "530",
+            "name": "TIER 2 CAPITAL",
+            "level": 1,
+            "crr_reference": "Article 71",
+            "formula": "540 + 550 + 590",
+            "is_total": true,
+            "children": [
+                "540",
+                "550",
+                "590"
+            ],
+            "parent": "010"
+        },
+        "540": {
+            "code": "540",
+            "name": "Capital instruments eligible as T2 Capital",
+            "level": 2,
+            "crr_reference": "Article 62, 63",
+            "is_input": true,
+            "input_type": "t2_instruments",
+            "parent": "530"
+        },
+        "550": {
+            "code": "550",
+            "name": "Share premium related to T2 instruments",
+            "level": 2,
+            "crr_reference": "Article 62(b)",
+            "is_input": true,
+            "input_type": "t2_share_premium",
+            "parent": "530"
+        },
+        "590": {
+            "code": "590",
+            "name": "(-) TOTAL DEDUCTIONS FROM T2",
+            "level": 2,
+            "crr_reference": "Article 66",
+            "is_total": true,
+            "is_negative": true,
+            "is_input": true,
+            "input_type": "t2_deductions",
+            "parent": "530"
+        }
+    },
+    "validation_rules": [
+        {
+            "id": "VR001",
+            "description": "Own Funds = Tier 1 + Tier 2",
+            "formula": "row_010 == row_020 + row_530",
+            "severity": "error"
+        },
+        {
+            "id": "VR002",
+            "description": "Tier 1 = CET1 + AT1",
+            "formula": "row_020 == row_030 + row_300",
+            "severity": "error"
+        },
+        {
+            "id": "VR003",
+            "description": "CET1 must be positive or zero",
+            "formula": "row_030 >= 0",
+            "severity": "warning"
+        },
+        {
+            "id": "VR004",
+            "description": "Deductions should be negative values",
+            "formula": "row_180 <= 0",
+            "severity": "error"
+        },
+        {
+            "id": "VR005",
+            "description": "Capital instruments must be non-negative",
+            "formula": "row_050 >= 0",
+            "severity": "error"
+        }
+    ]
+}

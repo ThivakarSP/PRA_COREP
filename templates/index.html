@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRA COREP Reporting Assistant</title>
+    <meta name="description" content="UK PRA COREP regulatory reporting assistant for Own Funds (C 01.00) template">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">📊</span>
+                    PRA COREP Assistant
+                </h1>
+                <p class="tagline">Regulatory Reporting for UK Prudential Authority</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Submit COREP Data</h2>
+                        <span class="template-badge">C 01.00 - Own Funds</span>
+                    </div>
+                    
+                    <form action="{{ url_for('process') }}" method="POST" class="input-form">
+                        <div class="form-group">
+                            <label for="question">Question / Context (Optional)</label>
+                            <textarea 
+                                id="question" 
+                                name="question" 
+                                placeholder="e.g., How should CET1 capital be reported for Q4 2025?"
+                                rows="2"
+                            ></textarea>
+                            <span class="hint">Describe your regulatory question or reporting context</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scenario">Scenario Data <span class="required">*</span></label>
+                            <textarea 
+                                id="scenario" 
+                                name="scenario" 
+                                placeholder="Enter your capital data, e.g.:
+Share capital = £50m
+Retained earnings = £20m  
+Goodwill = £5m
+Share premium = £10m
+AT1 instruments = £15m"
+                                rows="8"
+                                required
+                            ></textarea>
+                            <span class="hint">Enter values in natural language format (supports £/$/€, millions/m, billions/bn, thousands/k)</span>
+                        </div>
+
+                        <input type="hidden" name="template_type" value="C_01.00">
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-icon">▶</span>
+                                Generate COREP Report
+                            </button>
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">📋</div>
+                        <h3>C 01.00 Template</h3>
+                        <p>Maps to Own Funds reporting with CET1, AT1, and Tier 2 capital breakdown</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⚖️</div>
+                        <h3>CRR Compliant</h3>
+                        <p>References EU Capital Requirements Regulation (CRR) articles</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">✅</div>
+                        <h3>Validation</h3>
+                        <p>Automatic validation of totals, formulas, and completeness</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📝</div>
+                        <h3>Audit Trail</h3>
+                        <p>Full traceability from input to regulatory reference</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="template-preview">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Template Structure</h2>
+                        <span class="badge">Key Rows</span>
+                    </div>
+                    <div class="template-table-container">
+                        <table class="template-table">
+                            <thead>
+                                <tr>
+                                    <th>Row</th>
+                                    <th>Field Name</th>
+                                    <th>CRR Reference</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="level-0">
+                                    <td>010</td>
+                                    <td><strong>OWN FUNDS</strong></td>
+                                    <td>Art. 4(1)(118), Art. 72</td>
+                                    <td><span class="type-badge total">Total</span></td>
+                                </tr>
+                                <tr class="level-1">
+                                    <td>020</td>
+                                    <td>TIER 1 CAPITAL</td>
+                                    <td>Art. 25</td>
+                                    <td><span class="type-badge total">Total</span></td>
+                                </tr>
+                                <tr class="level-2">
+                                    <td>030</td>
+                                    <td>CET1 CAPITAL</td>
+                                    <td>Art. 50</td>
+                                    <td><span class="type-badge total">Total</span></td>
+                                </tr>
+                                <tr class="level-3">
+                                    <td>050</td>
+                                    <td>Paid up capital instruments</td>
+                                    <td>Art. 26(1)(a)</td>
+                                    <td><span class="type-badge input">Input</span></td>
+                                </tr>
+                                <tr class="level-3">
+                                    <td>060</td>
+                                    <td>Share premium</td>
+                                    <td>Art. 26(1)(b)</td>
+                                    <td><span class="type-badge input">Input</span></td>
+                                </tr>
+                                <tr class="level-3">
+                                    <td>130</td>
+                                    <td>Retained earnings</td>
+                                    <td>Art. 26(1)(c)</td>
+                                    <td><span class="type-badge input">Input</span></td>
+                                </tr>
+                                <tr class="level-3">
+                                    <td>180</td>
+                                    <td>(-) Total CET1 deductions</td>
+                                    <td>Art. 36</td>
+                                    <td><span class="type-badge deduction">Deduction</span></td>
+                                </tr>
+                                <tr class="level-2">
+                                    <td>300</td>
+                                    <td>AT1 CAPITAL</td>
+                                    <td>Art. 61</td>
+                                    <td><span class="type-badge total">Total</span></td>
+                                </tr>
+                                <tr class="level-1">
+                                    <td>530</td>
+                                    <td>TIER 2 CAPITAL</td>
+                                    <td>Art. 71</td>
+                                    <td><span class="type-badge total">Total</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>PRA COREP Reporting Assistant &copy; 2025 | For demonstration purposes only</p>
+            <p class="disclaimer">Not for production regulatory submissions without legal review</p>
+        </footer>
+    </div>
+
+    <script>
+        // Auto-resize textareas
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 400) + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COREP Report - PRA COREP Assistant</title>
+    <meta name="description" content="COREP regulatory report output with validation and audit trail">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <a href="{{ url_for('index') }}" class="logo">
+                    <span class="logo-icon">📊</span>
+                    PRA COREP Assistant
+                </a>
+                <nav class="header-nav">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">← New Report</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            {% if error %}
+            <section class="error-section">
+                <div class="card error-card">
+                    <div class="error-icon">⚠️</div>
+                    <h2>Error</h2>
+                    <p>{{ error }}</p>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Try Again</a>
+                </div>
+            </section>
+            {% else %}
+            
+            <!-- Status Summary -->
+            <section class="status-section">
+                <div class="status-grid">
+                    <div class="status-card 
+                        {% if validation_summary.overall_status == 'ok' %}status-ok
+                        {% elif validation_summary.overall_status == 'warning' %}status-warning
+                        {% else %}status-error{% endif %}">
+                        <div class="status-icon">
+                            {% if validation_summary.overall_status == 'ok' %}✅
+                            {% elif validation_summary.overall_status == 'warning' %}⚠️
+                            {% else %}❌{% endif %}
+                        </div>
+                        <div class="status-text">
+                            <span class="status-label">Validation Status</span>
+                            <span class="status-value">{{ validation_summary.overall_status|upper }}</span>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <div class="status-icon">📊</div>
+                        <div class="status-text">
+                            <span class="status-label">Fields Populated</span>
+                            <span class="status-value">{{ summary.populated_fields }}</span>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <div class="status-icon">🔢</div>
+                        <div class="status-text">
+                            <span class="status-label">Calculations</span>
+                            <span class="status-value">{{ summary.calculated_fields }}</span>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <div class="status-icon">📝</div>
+                        <div class="status-text">
+                            <span class="status-label">User Inputs</span>
+                            <span class="status-value">{{ summary.input_fields }}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Metrics -->
+            <section class="metrics-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Capital Summary</h2>
+                        <span class="template-badge">C 01.00</span>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Own Funds (Row 010)</span>
+                            <span class="metric-value">
+                                {% if summary.own_funds %}£{{ "{:,.0f}".format(summary.own_funds) }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Tier 1 Capital (Row 020)</span>
+                            <span class="metric-value">
+                                {% if summary.tier1_capital %}£{{ "{:,.0f}".format(summary.tier1_capital) }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">CET1 Capital (Row 030)</span>
+                            <span class="metric-value">
+                                {% if summary.cet1_capital %}£{{ "{:,.0f}".format(summary.cet1_capital) }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">AT1 Capital (Row 300)</span>
+                            <span class="metric-value">
+                                {% if summary.at1_capital %}£{{ "{:,.0f}".format(summary.at1_capital) }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Tier 2 Capital (Row 530)</span>
+                            <span class="metric-value">
+                                {% if summary.tier2_capital %}£{{ "{:,.0f}".format(summary.tier2_capital) }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Template Output -->
+            <section class="template-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>COREP Template Output</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-sm btn-secondary" onclick="copyJSON()">Copy JSON</button>
+                        </div>
+                    </div>
+                    <div class="template-table-container">
+                        <table class="template-table results-table">
+                            <thead>
+                                <tr>
+                                    <th>Row</th>
+                                    <th>Field Name</th>
+                                    <th class="align-right">Value (GBP)</th>
+                                    <th>Source</th>
+                                    <th>CRR Reference</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for code, field_data in template_output.fields.items()|sort %}
+                                <tr class="{% if field_data.is_calculated %}calculated{% else %}input{% endif %}">
+                                    <td class="row-code">{{ field_data.row_code }}</td>
+                                    <td>{{ field_data.field_name }}</td>
+                                    <td class="align-right value-cell">
+                                        {% if field_data.value is not none %}
+                                            {{ field_data.formatted_value }}
+                                        {% else %}
+                                            <span class="no-value">—</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="source-cell">
+                                        {% if field_data.is_calculated %}
+                                            <span class="source-badge calculated">Calculated</span>
+                                        {% else %}
+                                            <span class="source-badge input">User Input</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="reference-cell">{{ field_data.crr_reference }}</td>
+                                    <td class="status-cell">
+                                        {% if field_data.validation_status == 'ok' %}
+                                            <span class="status-badge ok">✓</span>
+                                        {% elif field_data.validation_status == 'warning' %}
+                                            <span class="status-badge warning">⚠</span>
+                                        {% else %}
+                                            <span class="status-badge error">✗</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Validation Results -->
+            {% if validation_results.results %}
+            <section class="validation-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Validation Results</h2>
+                        <div class="validation-counts">
+                            {% if validation_summary.errors > 0 %}
+                            <span class="count-badge error">{{ validation_summary.errors }} Errors</span>
+                            {% endif %}
+                            {% if validation_summary.warnings > 0 %}
+                            <span class="count-badge warning">{{ validation_summary.warnings }} Warnings</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="validation-list">
+                        {% for result in validation_results.results %}
+                        <div class="validation-item {{ result.status }}">
+                            <span class="validation-icon">
+                                {% if result.status == 'error' %}❌{% else %}⚠️{% endif %}
+                            </span>
+                            <div class="validation-content">
+                                <span class="validation-id">[{{ result.rule_id }}]</span>
+                                <span class="validation-message">{{ result.message }}</span>
+                                {% if result.affected_rows %}
+                                <span class="affected-rows">Rows: {{ result.affected_rows|join(', ') }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Missing Information -->
+            {% if missing_info %}
+            <section class="missing-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Missing Information</h2>
+                        <span class="badge info">{{ missing_info|length }} fields</span>
+                    </div>
+                    <div class="missing-list">
+                        {% for item in missing_info %}
+                        <div class="missing-item">
+                            <span class="missing-category">{{ item.category }}</span>
+                            <span class="missing-description">{{ item.description }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Regulatory References -->
+            {% if regulatory_refs %}
+            <section class="references-section">
+                <div class="card">
+                    <div class="card-header collapsible" onclick="toggleSection(this)">
+                        <h2>Regulatory References</h2>
+                        <span class="collapse-icon">▼</span>
+                    </div>
+                    <div class="card-body collapsible-content">
+                        {% for ref in regulatory_refs %}
+                        <div class="reference-item">
+                            <div class="reference-header">
+                                <strong>{{ ref.reference }}</strong> - {{ ref.title }}
+                                <span class="relevance-score">Relevance: {{ "%.2f"|format(ref.relevance_score) }}</span>
+                            </div>
+                            <p class="reference-text">{{ ref.text }}</p>
+                            {% if ref.corep_rows %}
+                            <span class="corep-rows">COREP Rows: {{ ref.corep_rows|join(', ') }}</span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Audit Trail -->
+            <section class="audit-section">
+                <div class="card">
+                    <div class="card-header collapsible" onclick="toggleSection(this)">
+                        <h2>Audit Trail</h2>
+                        <span class="collapse-icon">▼</span>
+                    </div>
+                    <div class="card-body collapsible-content">
+                        <div class="audit-stats">
+                            <span>Submission ID: {{ audit_trail.submission_id }}</span>
+                            <span>Generated: {{ audit_trail.generated_at }}</span>
+                        </div>
+                        <div class="audit-entries">
+                            {% for code, entry in audit_trail.entries.items()|sort %}
+                            <div class="audit-entry">
+                                <div class="audit-header">
+                                    <span class="audit-row">Row {{ entry.row_code }}</span>
+                                    <span class="audit-name">{{ entry.field_name }}</span>
+                                    <span class="audit-confidence confidence-{{ entry.confidence }}">
+                                        {{ entry.confidence|upper }}
+                                    </span>
+                                </div>
+                                <div class="audit-details">
+                                    <div class="audit-value">
+                                        Value: {{ entry.formatted_value or '—' }}
+                                    </div>
+                                    <div class="audit-source">
+                                        Source: {{ entry.source_type }} - {{ entry.source_detail }}
+                                    </div>
+                                    {% if entry.regulatory_references %}
+                                    <div class="audit-refs">
+                                        References: {{ entry.regulatory_references|join(', ') }}
+                                    </div>
+                                    {% endif %}
+                                    {% if entry.calculation_steps %}
+                                    <div class="audit-calc">
+                                        <strong>Calculation:</strong>
+                                        <ul>
+                                            {% for step in entry.calculation_steps %}
+                                            <li>{{ step }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- JSON Output -->
+            <section class="json-section">
+                <div class="card">
+                    <div class="card-header collapsible" onclick="toggleSection(this)">
+                        <h2>JSON Output</h2>
+                        <span class="collapse-icon">▼</span>
+                    </div>
+                    <div class="card-body collapsible-content collapsed">
+                        <pre id="json-output">{{ template_output|tojson(indent=2) }}</pre>
+                    </div>
+                </div>
+            </section>
+
+            {% endif %}
+        </main>
+
+        <footer class="footer">
+            <p>PRA COREP Reporting Assistant &copy; 2025 | For demonstration purposes only</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.collapse-icon');
+            
+            content.classList.toggle('collapsed');
+            icon.textContent = content.classList.contains('collapsed') ? '▶' : '▼';
+        }
+
+        function copyJSON() {
+            const jsonOutput = document.getElementById('json-output');
+            navigator.clipboard.writeText(jsonOutput.textContent).then(() => {
+                alert('JSON copied to clipboard!');
+            });
+        }
+
+        // Initialize collapsed sections
+        document.querySelectorAll('.collapsible-content.collapsed').forEach(el => {
+            el.previousElementSibling.querySelector('.collapse-icon').textContent = '▶';
+        });
+    </script>
+</body>
+</html>

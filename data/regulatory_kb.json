@@ -1,0 +1,231 @@
+{
+    "articles": {
+        "CRR_Art_4_118": {
+            "reference": "CRR Article 4(1)(118)",
+            "title": "Definition of Own Funds",
+            "text": "'own funds' means the sum of Tier 1 capital and Tier 2 capital",
+            "keywords": [
+                "own funds",
+                "capital",
+                "tier 1",
+                "tier 2"
+            ],
+            "corep_rows": [
+                "010"
+            ]
+        },
+        "CRR_Art_25": {
+            "reference": "CRR Article 25",
+            "title": "Tier 1 Capital",
+            "text": "The Tier 1 capital of an institution shall consist of the sum of the Common Equity Tier 1 capital and Additional Tier 1 capital of the institution.",
+            "keywords": [
+                "tier 1",
+                "CET1",
+                "AT1",
+                "additional tier 1"
+            ],
+            "corep_rows": [
+                "020"
+            ]
+        },
+        "CRR_Art_26": {
+            "reference": "CRR Article 26(1)",
+            "title": "Common Equity Tier 1 Items",
+            "text": "Common Equity Tier 1 items of an institution shall consist of: (a) capital instruments, provided the conditions laid down in Article 28 or, where applicable, Article 29 are met; (b) share premium accounts related to the instruments referred to in point (a); (c) retained earnings; (d) accumulated other comprehensive income; (e) other reserves; (f) funds for general banking risk.",
+            "keywords": [
+                "CET1",
+                "common equity",
+                "capital instruments",
+                "share premium",
+                "retained earnings",
+                "reserves"
+            ],
+            "corep_rows": [
+                "030",
+                "040",
+                "050",
+                "060",
+                "130"
+            ]
+        },
+        "CRR_Art_28": {
+            "reference": "CRR Article 28",
+            "title": "Capital Instruments of Mutual, Cooperative Societies and Similar",
+            "text": "Capital instruments qualify as Common Equity Tier 1 instruments only if the following conditions are met: (a) the instruments are issued directly by the institution with the prior approval of the owners; (b) the instruments are clearly and separately disclosed on the balance sheet; (c) the instruments are perpetual; (d) the principal amount of the instruments is not reduced or repaid outside of liquidation except for one discretionary repurchases or other means of effectively reducing capital.",
+            "keywords": [
+                "capital instruments",
+                "CET1 instruments",
+                "eligibility",
+                "perpetual"
+            ],
+            "corep_rows": [
+                "040",
+                "050"
+            ]
+        },
+        "CRR_Art_36": {
+            "reference": "CRR Article 36(1)",
+            "title": "Deductions from CET1 Items",
+            "text": "Institutions shall deduct the following from Common Equity Tier 1 items: (a) losses for the current financial year; (b) intangible assets; (c) deferred tax assets that rely on future profitability excluding those arising from temporary differences; (d) for institutions calculating risk-weighted exposure amounts using IRB Approach, any negative amounts resulting from the calculation of expected loss amounts; (e) defined benefit pension fund assets; (f) direct, indirect and synthetic holdings by an institution of own CET1 instruments; (g) reciprocal cross holdings in CET1 instruments; (h) holdings in CET1 instruments of financial sector entities with significant investment.",
+            "keywords": [
+                "deductions",
+                "CET1 deductions",
+                "intangible assets",
+                "goodwill",
+                "deferred tax",
+                "pension fund"
+            ],
+            "corep_rows": [
+                "180",
+                "200",
+                "210",
+                "220",
+                "230",
+                "240"
+            ]
+        },
+        "CRR_Art_37": {
+            "reference": "CRR Article 37",
+            "title": "Deduction of Intangible Assets",
+            "text": "Institutions shall determine the amount of intangible assets to be deducted as follows: (a) the amount to be deducted shall be reduced by the amount of associated deferred tax liabilities which would be extinguished if the intangible assets became impaired or were derecognised under the applicable accounting framework; (b) the amount to be deducted shall include goodwill included in the valuation of significant investments.",
+            "keywords": [
+                "intangible assets",
+                "goodwill",
+                "deferred tax liabilities"
+            ],
+            "corep_rows": [
+                "200"
+            ]
+        },
+        "CRR_Art_50": {
+            "reference": "CRR Article 50",
+            "title": "Common Equity Tier 1 Capital",
+            "text": "The Common Equity Tier 1 capital of an institution shall consist of Common Equity Tier 1 items after the adjustments required by Articles 32 to 35 have been applied, the deductions pursuant to Article 36 have been made and the exemptions and alternatives laid down in Articles 48, 49 and 79 have been applied.",
+            "keywords": [
+                "CET1 capital",
+                "adjustments",
+                "deductions",
+                "exemptions"
+            ],
+            "corep_rows": [
+                "030"
+            ]
+        },
+        "CRR_Art_51": {
+            "reference": "CRR Article 51",
+            "title": "Additional Tier 1 Capital",
+            "text": "Additional Tier 1 capital consists of: (a) capital instruments, where the conditions laid down in Article 52(1) are met; (b) the share premium accounts related to instruments referred to in point (a).",
+            "keywords": [
+                "AT1",
+                "additional tier 1",
+                "capital instruments"
+            ],
+            "corep_rows": [
+                "300",
+                "310",
+                "320"
+            ]
+        },
+        "CRR_Art_52": {
+            "reference": "CRR Article 52(1)",
+            "title": "Additional Tier 1 Instruments",
+            "text": "Capital instruments qualify as Additional Tier 1 instruments where the following conditions are met: (a) the instruments are issued and paid up; (b) the instruments are not purchased by the institution or subsidiaries; (c) the purchase of the instruments is not funded by the institution; (d) the instruments are perpetual and do not contain an incentive for the institution to redeem them; (e) the instruments may only be called, redeemed, repurchased or repaid at the option of the issuer; (f) the instruments are subordinated to Tier 2 instruments in insolvency.",
+            "keywords": [
+                "AT1 instruments",
+                "eligibility",
+                "perpetual",
+                "subordinated"
+            ],
+            "corep_rows": [
+                "310"
+            ]
+        },
+        "CRR_Art_61": {
+            "reference": "CRR Article 61",
+            "title": "Additional Tier 1 Capital",
+            "text": "The Additional Tier 1 capital of an institution shall consist of Additional Tier 1 items after the deductions referred to in Article 56 have been applied and after Article 79 has been applied.",
+            "keywords": [
+                "AT1 capital",
+                "deductions"
+            ],
+            "corep_rows": [
+                "300"
+            ]
+        },
+        "CRR_Art_62": {
+            "reference": "CRR Article 62",
+            "title": "Tier 2 Items",
+            "text": "Tier 2 items consist of: (a) capital instruments and subordinated loans where the conditions laid down in Article 63 are met; (b) the share premium accounts related to instruments referred to in point (a); (c) for institutions calculating risk-weighted exposure amounts using the IRB Approach, general credit risk adjustments, gross of tax effects, up to 0.6% of risk-weighted exposure amounts; (d) for institutions calculating risk-weighted exposure amounts using the Standardised Approach, general credit risk adjustments, gross of tax effects, up to 1.25% of risk-weighted exposure amounts.",
+            "keywords": [
+                "tier 2",
+                "T2",
+                "subordinated loans",
+                "credit risk adjustments"
+            ],
+            "corep_rows": [
+                "530",
+                "540",
+                "550"
+            ]
+        },
+        "CRR_Art_71": {
+            "reference": "CRR Article 71",
+            "title": "Tier 2 Capital",
+            "text": "The Tier 2 capital of an institution shall consist of Tier 2 items of the institution after the deductions referred to in Article 66 have been applied.",
+            "keywords": [
+                "T2 capital",
+                "tier 2 capital",
+                "deductions"
+            ],
+            "corep_rows": [
+                "530"
+            ]
+        },
+        "CRR_Art_72": {
+            "reference": "CRR Article 72",
+            "title": "Own Funds",
+            "text": "The own funds of an institution shall consist of the sum of its Tier 1 capital and Tier 2 capital.",
+            "keywords": [
+                "own funds",
+                "tier 1",
+                "tier 2",
+                "total capital"
+            ],
+            "corep_rows": [
+                "010"
+            ]
+        }
+    },
+    "formulas": {
+        "own_funds": {
+            "formula": "Tier 1 Capital + Tier 2 Capital",
+            "reference": "CRR Article 72",
+            "row": "010"
+        },
+        "tier1_capital": {
+            "formula": "CET1 Capital + AT1 Capital",
+            "reference": "CRR Article 25",
+            "row": "020"
+        },
+        "cet1_capital": {
+            "formula": "CET1 Items - CET1 Deductions",
+            "reference": "CRR Article 50",
+            "row": "030"
+        },
+        "cet1_items": {
+            "formula": "Capital Instruments + Share Premium + Retained Earnings + Other Reserves",
+            "reference": "CRR Article 26",
+            "components": [
+                "040",
+                "060",
+                "130",
+                "140"
+            ]
+        },
+        "cet1_deductions": {
+            "formula": "Intangibles + DTA + Holdings + Other Deductions",
+            "reference": "CRR Article 36",
+            "row": "180"
+        }
+    }
+}
